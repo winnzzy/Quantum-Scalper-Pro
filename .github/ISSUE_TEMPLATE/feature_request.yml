@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement to Quantum Scalper Pro
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful version of the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Risk and validation impact
+      description: Explain any effect on risk limits, stop losses, order handling, data quality, credentials or launch-readiness checks.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

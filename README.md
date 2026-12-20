@@ -1,12 +1,24 @@
 # Quantum Scalper Pro
 
-**Focused Bitcoin and Gold Trading Platform**
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](backend/pyproject.toml)
+[![Status: early stage](https://img.shields.io/badge/status-early%20stage-orange.svg)](ROADMAP.md)
 
-Quantum Scalper Pro is a private-first automated trading and validation platform
-focused exclusively on `BTC/USDT` and `XAU/USD`. It combines venue-specific
-market data, regime-aware signals, conservative risk controls, walk-forward
-testing, paper execution, and live broker adapters. See
-[BTC and Gold Focus](docs/FOCUSED_MARKETS.md) before configuring a strategy.
+**Open-source, risk-first Bitcoin and gold trading research and validation**
+
+Quantum Scalper Pro is an MIT-licensed automated trading research and
+validation platform focused exclusively on `BTC/USDT` and `XAU/USD`. It
+combines venue-specific market data, regime-aware signals, conservative risk
+controls, walk-forward testing, paper execution, and broker adapters.
+
+> **Project status:** early stage and under active development. Live execution
+> is disabled by default. Validate every strategy on historical data, then in
+> paper trading, before considering live use. Nothing here is financial advice
+> or a promise of profit.
+
+See [BTC and Gold Focus](docs/FOCUSED_MARKETS.md) before configuring a
+strategy, [ROADMAP.md](ROADMAP.md) for current priorities, and
+[CONTRIBUTING.md](CONTRIBUTING.md) if you would like to help.
 
 ## Features
 
@@ -39,7 +51,7 @@ trading. No result in this repository establishes a future win rate.
 - Mandatory stop loss
 - Position sizing algorithms
 
-### AI Filter
+### Trade-Quality Filter
 - XGBoost/LightGBM-based trade quality scoring
 - Filters bad trades (does not generate them)
 - Inputs: Volatility, Spread, Indicator Strength, Session, Volume
@@ -93,7 +105,7 @@ trading. No result in this repository establishes a future win rate.
 - WebSockets (real-time data)
 - CCXT (exchange integration)
 - MetaTrader5 (broker-specific gold integration)
-- scikit-learn, XGBoost, LightGBM (AI)
+- scikit-learn, XGBoost, LightGBM
 
 ### Frontend
 - React 18 + TypeScript
@@ -112,7 +124,7 @@ trading. No result in this repository establishes a future win rate.
 
 ## Quick Start
 
-For the single-owner December 2026 rollout, follow the mandatory [private launch gate](docs/PRIVATE_LAUNCH_DECEMBER_2026.md). Live execution defaults to disabled and cannot start without paper burn-in and dataset qualification evidence.
+Live execution defaults to disabled and cannot start without paper burn-in and dataset qualification evidence. The safety checks behind that gate are documented in [docs/PRIVATE_LAUNCH_DECEMBER_2026.md](docs/PRIVATE_LAUNCH_DECEMBER_2026.md).
 
 ### Prerequisites
 - Docker & Docker Compose
@@ -122,8 +134,8 @@ For the single-owner December 2026 rollout, follow the mandatory [private launch
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-org/quantum-scalper-pro.git
-   cd quantum-scalper-pro
+   git clone https://github.com/winnzzy/Quantum-Scalper-Pro.git
+   cd Quantum-Scalper-Pro
    ```
 
 2. **Configure environment**
@@ -134,7 +146,7 @@ For the single-owner December 2026 rollout, follow the mandatory [private launch
 
 3. **Start the platform**
    ```bash
-   docker-compose up -d
+   docker compose up -d
    ```
 
 4. **Access the dashboard**
@@ -143,9 +155,11 @@ For the single-owner December 2026 rollout, follow the mandatory [private launch
    - Prometheus: http://localhost:9090
    - Grafana: http://localhost:3001
 
-### Default Credentials
-- Email: `admin@quantumscalper.pro`
-- Password: `Admin123!` (change immediately)
+### First account
+
+There is no default password. Set `OWNER_EMAIL` in `.env` to your own email
+address, start the platform, then register with that address. Public
+registration is disabled by default in private mode.
 
 ## Configuration
 
@@ -215,7 +229,7 @@ pytest --cov=app --cov-report=html
 
 ### Docker Compose (Recommended)
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ### VPS Deployment
@@ -256,15 +270,21 @@ docker exec -i qsp-postgres psql -U qsp_admin quantum_scalper_pro < backup.sql
 6. **Regular security audits** recommended
 7. **Keep dependencies updated**
 
+## Contributing
+
+Bug reports, documentation fixes, tests and carefully scoped pull requests are
+welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please read
+[SECURITY.md](SECURITY.md) before reporting a vulnerability. Never include
+real exchange, broker, email or server credentials in an issue or pull request.
+
 ## License
 
-Commercial License - See LICENSE.md for details.
+MIT License. See [LICENSE](LICENSE) for details.
 
 ## Support
 
-- Documentation: [docs.quantumscalper.pro](https://docs.quantumscalper.pro)
-- Support Email: support@quantumscalper.pro
-- Telegram: [@QuantumScalperSupport](https://t.me/QuantumScalperSupport)
+- Bugs and feature requests: [GitHub Issues](https://github.com/winnzzy/Quantum-Scalper-Pro/issues)
+- Project documentation: the [docs](docs/) directory in this repository
 
 ## Disclaimer
 
@@ -272,4 +292,4 @@ Trading involves substantial risk of loss. Past performance is not indicative of
 
 ---
 
-**Built with care by the Quantum Scalper Pro Team**
+Maintained by [Winner Nnamuah](https://github.com/winnzzy).
