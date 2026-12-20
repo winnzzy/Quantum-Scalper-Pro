@@ -169,7 +169,7 @@ registration is disabled by default in private mode.
 |----------|-------------|---------|
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql+asyncpg://...` |
 | `REDIS_URL` | Redis connection string | `redis://localhost:6379/0` |
-| `SECRET_KEY` | JWT secret key | `change-me-in-production` |
+| `SECRET_KEY` | JWT signing secret; required, use a random value of at least 32 characters | - |
 | `BINANCE_API_KEY` | Binance API key | - |
 | `BINANCE_SECRET_KEY` | Binance secret key | - |
 | `BINANCE_TESTNET` | Use testnet | `true` |
@@ -246,7 +246,7 @@ Supports AWS, GCP, Azure, DigitalOcean, and any Docker-compatible platform.
 ## Monitoring
 
 - **Prometheus**: Metrics collection at `:9090`
-- **Grafana**: Dashboards at `:3001` (default password: `admin`)
+- **Grafana**: Dashboards at `:3001` (password set through `GRAFANA_PASSWORD` in `.env`; no default password)
 - **Application Logs**: `./logs/`
 - **Trade Logs**: `./logs/trades.log`
 
